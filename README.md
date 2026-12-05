@@ -2,21 +2,21 @@
 
 In-process IO Sanitizer and Guard for Claude Code and AI Harness.
 
-## O que faz
+## What It Does
 
-1. **Truncamento inteligente em memoria**: trunca saidas de ferramentas acima de 150 linhas preservando cabecalho e rodape (50 linhas iniciais e 50 finais). Preserva relatorios de testes automatizados ate 300 linhas.
-2. **Redacao de segredos em memoria**: mascara chaves de API (OpenAI, Anthropic, GitHub PATs, AWS, Google AI), JWTs, strings de conexao com senha e chaves privadas antes de chegarem ao contexto do modelo.
-3. **Guardrail de escrita (Regra 875)**: intercepta execucao de comandos no terminal (`git commit`, `git push`) e bloqueia violacoes de travessao, emojis e aspas tipograficas.
-4. **Protecao de branches protegidas**: consulta `targets.yaml` e bloqueia comandos `git push --force` ou pushes direcionados para branches de protecao (`main`, `master`, `develop`).
-5. **Comando slash `/cleanwriting`**: higieniza rapidamente qualquer texto fornecido como argumento.
+1. **Smart in-memory truncation**: truncates tool outputs over 150 lines while preserving the header and footer (first 50 and last 50 lines). Preserves automated test reports up to 300 lines.
+2. **In-memory secret redaction**: masks API keys (OpenAI, Anthropic, GitHub PATs, AWS, Google AI), JWTs, connection strings with passwords, and private keys before they reach the model context.
+3. **Writing guardrail (Rule 875)**: intercepts terminal command execution (`git commit`, `git push`) and blocks violations involving em-dashes, emojis, and typographic quotes.
+4. **Protected branch guard**: reads `targets.yaml` and blocks `git push --force` or pushes targeting protected branches (`main`, `master`, `develop`).
+5. **`/cleanwriting` slash command**: quickly sanitizes any text passed as an argument.
 
-## Estrutura
+## Structure
 
-- `.claude-plugin/`: Manifesto do plugin Claude Code e definicao de marketplace.
-- `hooks/`: Registrador de eventos `tool.call`, `session.start` e `command.run`.
-- `test/`: Testes unitarios executados com Bun (`bun test`).
+- `.claude-plugin/`: Claude Code plugin manifest and marketplace definition.
+- `hooks/`: Event handlers for `tool.call`, `session.start`, and `command.run`.
+- `test/`: Unit tests executed with Bun (`bun test`).
 
-## Validacao
+## Validation
 
 ```bash
 bun test
